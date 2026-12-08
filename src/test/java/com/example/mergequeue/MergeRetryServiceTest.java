@@ -45,4 +45,10 @@ class MergeRetryServiceTest {
         assertEquals(1, pr.attempts());
         assertEquals(FailureReason.TIMEOUT, pr.failureReason());
     }
+
+    /** Fails on purpose: expects 90s, but the code waits 60s after 1 attempt. */
+    @Test
+    void backoffAfterFirstAttemptIsNinetySeconds() {
+        assertEquals(Duration.ofSeconds(90), service.backoffFor(new MergeQueuePr("PR-7", 1, FailureReason.NETWORK)));
+    }
 }
