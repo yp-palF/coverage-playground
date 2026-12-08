@@ -80,3 +80,13 @@ jobs:
           files: target/site/jacoco/jacoco.xml
           flags: unit
           fail_ci_if_error: true
+
+      # Sends the JUnit results (one XML file per test class) to Codecov Test Analytics.
+      # Runs even when tests fail, so failures show up in Codecov and on the PR.
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          report_type: test_results
+          files: target/surefire-reports/TEST-*.xml
