@@ -23,4 +23,12 @@ class MergeQueueStatsTest {
     void percentIsZeroForEmptyQueue() {
         assertEquals(0, stats.retryablePercent(List.of()));
     }
+
+    @Test
+    void findsPrWithMostAttempts() {
+        List<MergeQueuePr> prs = List.of(
+                new MergeQueuePr("PR-1", 1, FailureReason.NETWORK),
+                new MergeQueuePr("PR-2", 2, FailureReason.TIMEOUT));
+        assertEquals("PR-2", stats.mostAttempts(prs).id());
+    }
 }

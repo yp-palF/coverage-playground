@@ -1,0 +1,23 @@
+# Codecov settings for this repo. Docs: https://docs.codecov.com/docs/codecov-yaml
+coverage:
+  status:
+    # Whole project: compare with main, allow at most a 1% drop.
+    project:
+      default:
+        target: auto
+        threshold: 1%
+        informational: true   # warn only: check stays green, text shows the result
+    # Changed lines only: at least 70% of them must be covered.
+    patch:
+      default:
+        target: 70%
+        informational: true   # warn only
+
+# What the PR comment shows.
+comment:
+  layout: "header, diff, flags, files"
+  require_changes: false
+
+# Ask Codecov to add "line not covered" annotations to GitHub's Files changed tab.
+github_checks:
+  annotations: true
