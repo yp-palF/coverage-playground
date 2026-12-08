@@ -18,4 +18,9 @@ class MergeQueueStatsTest {
                 new MergeQueuePr("PR-3", 2, FailureReason.TIMEOUT));
         assertEquals(2, stats.retryableCount(prs));
     }
+
+    @Test
+    void percentIsZeroForEmptyQueue() {
+        assertEquals(0, stats.retryablePercent(List.of()));
+    }
 }
